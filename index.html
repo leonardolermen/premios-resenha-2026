@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prêmios da Resenha 2026</title>
+<meta name="theme-color" content="#0b0a12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0a12; --bg2:#14121f; --card:#1a1727; --card2:#221e33; --line:#2e2944;
+    --text:#f4efe4; --muted:#a49db8; --gold:#e9c46a; --gold2:#f6dd9c; --gold3:#b8862f;
+    --pink:#ff6fa8; --ok:#5fd3a0; --err:#ff7a7a;
+    --radius:18px;
+    --serif:"Playfair Display",Georgia,serif; --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.45;
+    background-image:radial-gradient(1200px 600px at 50% -200px,rgba(233,196,106,.16),transparent 70%),
+                     radial-gradient(800px 500px at 110% 30%,rgba(255,111,168,.07),transparent 70%);
+    background-attachment:fixed;padding-bottom:env(safe-area-inset-bottom)}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  input,textarea{font:inherit;color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px}
+  .hidden{display:none!important}
+
+  /* estrelas */
+  #stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+  main{position:relative;z-index:1}
+
+  /* hero */
+  .hero{text-align:center;padding:64px 0 28px}
+  .eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:600}
+  .title{font-family:var(--serif);font-weight:800;font-size:clamp(40px,10vw,72px);line-height:1;margin:14px 0 10px;
+    background:linear-gradient(180deg,var(--gold2),var(--gold) 45%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .title em{font-style:italic;font-weight:600}
+  .sub{color:var(--muted);max-width:440px;margin:0 auto}
+  .trophy{font-size:44px;filter:drop-shadow(0 6px 18px rgba(233,196,106,.45))}
+
+  .panel{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:24px;padding:22px;margin:22px 0}
+  .panel h2{font-family:var(--serif);font-size:24px;margin-bottom:4px}
+  .panel p{color:var(--muted);font-size:14px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{padding:10px 15px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-weight:500;font-size:15px;
+    transition:transform .12s,background .15s,border-color .15s,color .15s;min-height:42px}
+  .chip:hover{border-color:#4a4266}
+  .chip:active{transform:scale(.96)}
+  .chip.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;border-color:transparent;font-weight:700;
+    box-shadow:0 4px 16px rgba(233,196,106,.3)}
+  .chip:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:700;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;box-shadow:0 8px 24px rgba(233,196,106,.25);transition:transform .12s,opacity .15s}
+  .btn:active{transform:scale(.97)}
+  .btn[disabled]{opacity:.4;pointer-events:none}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+  .btn.block{width:100%}
+
+  /* topo da cédula */
+  .topbar{position:sticky;top:0;z-index:5;background:rgba(11,10,18,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+  .who{font-size:13px;color:var(--muted);white-space:nowrap}
+  .who b{color:var(--text)}
+  .who button{color:var(--gold);text-decoration:underline;font-size:13px;margin-left:4px}
+  .prog{flex:1;height:6px;background:var(--card2);border-radius:99px;overflow:hidden}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .3s}
+  .count{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+
+  .section-title{font-family:var(--serif);font-size:28px;margin:38px 0 4px;display:flex;align-items:center;gap:10px}
+  .section-sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+
+  .cat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:12px 0;transition:border-color .2s}
+  .cat.done{border-color:rgba(233,196,106,.45)}
+  .cat h3{font-size:17px;font-weight:700;display:flex;gap:8px;align-items:baseline}
+  .cat h3 .num{font-family:var(--serif);color:var(--gold);font-size:15px;min-width:24px}
+  .cat .desc{color:var(--muted);font-size:14px;margin-top:2px}
+  .cat .hint{font-size:12px;color:var(--gold);margin-top:8px;letter-spacing:.02em}
+  .field{width:100%;margin-top:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;resize:vertical;min-height:46px}
+  .field::placeholder{color:#6f6888}
+  .why{min-height:42px;font-size:15px}
+
+  .footer-cta{position:sticky;bottom:0;z-index:5;padding:14px 0 calc(14px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,transparent,var(--bg) 40%)}
+  .demo{background:rgba(255,111,168,.12);border:1px solid rgba(255,111,168,.35);color:#ffc2da;font-size:13px;padding:10px 14px;border-radius:12px;margin-top:16px}
+
+  /* apuração */
+  .res-cat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:12px 0}
+  .res-cat h3{font-size:17px}
+  .res-cat .desc{color:var(--muted);font-size:14px}
+  .reveal-btn{margin-top:12px}
+  .winner{margin-top:14px;text-align:center;padding:18px;border-radius:14px;background:radial-gradient(circle at 50% 0%,rgba(233,196,106,.22),transparent 70%)}
+  .winner .w-name{font-family:var(--serif);font-size:clamp(28px,7vw,40px);font-weight:800;color:var(--gold2);line-height:1.1}
+  .winner .w-votes{color:var(--muted);font-size:13px;margin-top:4px}
+  .bars{margin-top:14px;display:grid;gap:8px}
+  .bar{display:grid;grid-template-columns:110px 1fr 28px;gap:10px;align-items:center;font-size:14px}
+  .bar .t{height:10px;background:var(--card2);border-radius:99px;overflow:hidden}
+  .bar .t i{display:block;height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold));border-radius:99px}
+  .bar .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .quotes{margin-top:14px;display:grid;gap:8px}
+  .quote{background:var(--bg2);border-left:3px solid var(--gold);padding:10px 12px;border-radius:8px;font-size:15px;white-space:pre-wrap;word-break:break-word}
+  .quote small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .empty{color:var(--muted);font-size:14px;margin-top:10px;font-style:italic}
+  .voters{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .voters span{font-size:13px;padding:5px 10px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+  .voters span.yes{color:var(--ok);border-color:rgba(95,211,160,.4)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .msg{font-size:14px;margin-top:10px}
+  .msg.err{color:var(--err)} .msg.ok{color:var(--ok)}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--card2);border:1px solid var(--line);
+    padding:12px 18px;border-radius:999px;z-index:50;transition:transform .3s;font-size:14px;max-width:90vw;text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+
+  /* ============ animações ============ */
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+  @keyframes pop{0%{transform:scale(.85)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+  @keyframes glow{0%{box-shadow:0 0 0 0 rgba(233,196,106,.5)}100%{box-shadow:0 0 0 14px rgba(233,196,106,0)}}
+  @keyframes stripes{from{background-position:0 0}to{background-position:28px 0}}
+  @keyframes pulse{0%,100%{box-shadow:0 8px 24px rgba(233,196,106,.25)}50%{box-shadow:0 8px 40px rgba(233,196,106,.7)}}
+  @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-3px) rotate(-.4deg)}40%{transform:translateX(3px) rotate(.4deg)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+  @keyframes zoomIn{0%{opacity:0;transform:scale(.4);filter:blur(12px)}70%{transform:scale(1.08);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+  @keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+
+  .title{background-size:200% auto;background-image:linear-gradient(100deg,var(--gold3),var(--gold) 25%,#fff6d8 50%,var(--gold) 75%,var(--gold3));
+    animation:shimmer 6s linear infinite}
+  .trophy{display:inline-block;animation:bob 3.2s ease-in-out infinite}
+  .hero > *{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+  .hero > :nth-child(2){animation-delay:.12s} .hero > :nth-child(3){animation-delay:.24s,0s}
+  .hero > :nth-child(4){animation-delay:.36s} .hero > :nth-child(5){animation-delay:.48s}
+  .hero > .title{animation:rise .8s cubic-bezier(.2,.8,.2,1) .24s both,shimmer 6s linear infinite}
+  .hero > .trophy{animation:rise .8s both,bob 3.2s ease-in-out .8s infinite}
+  .panel{animation:rise .8s cubic-bezier(.2,.8,.2,1) .5s both}
+  section:not(.hidden){animation:fadeIn .45s ease both}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .chip.on{animation:pop .35s ease}
+  .cat.done{animation:glow .8s ease-out}
+  .prog i{background-image:linear-gradient(90deg,var(--gold3),var(--gold2)),repeating-linear-gradient(45deg,rgba(255,255,255,.25) 0 7px,transparent 7px 14px);
+    background-blend-mode:overlay;animation:stripes .8s linear infinite}
+  .btn.ready{animation:pulse 1.6s ease-in-out infinite}
+
+  .res-cat.suspense{animation:shake .35s linear infinite;border-color:rgba(233,196,106,.6)}
+  .drum{margin-top:14px;text-align:center;font-family:var(--serif);font-size:26px;color:var(--gold2)}
+  .drum span{display:inline-block;animation:beat .5s ease-in-out infinite}
+  .winner .w-name{animation:zoomIn .9s cubic-bezier(.2,.8,.2,1) both}
+  .winner .w-votes{animation:rise .6s .5s both}
+  .bar{animation:rise .5s both}
+  .bar .t i{transform-origin:left;animation:growX 1s cubic-bezier(.2,.8,.2,1) both}
+  .quote{animation:rise .5s both}
+
+  /* ============ imagens ============ */
+  .upload{margin-top:12px}
+  .upload.loading{opacity:.5;pointer-events:none}
+  .attach{width:100%;border-style:dashed;padding:16px}
+  .thumb{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);animation:pop .35s ease}
+  .thumb img{display:block;width:100%;max-height:340px;object-fit:contain;cursor:zoom-in}
+  .thumb-actions{position:absolute;top:8px;right:8px;display:flex;gap:6px}
+  .mini{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(11,10,18,.75);border:1px solid var(--line);backdrop-filter:blur(6px)}
+  .gallery{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+  .shot{margin:0;border-radius:14px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);cursor:zoom-in;animation:zoomIn .7s cubic-bezier(.2,.8,.2,1) both}
+  .shot img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+  .shot figcaption{padding:8px 10px;font-size:13px;color:var(--muted);word-break:break-word}
+  .lightbox{position:fixed;inset:0;z-index:60;background:rgba(5,4,10,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;animation:fadeIn .25s both;cursor:zoom-out}
+  #lbMedia{display:flex;justify-content:center;width:100%}
+  #lbMedia img,#lbMedia video{max-width:100%;max-height:82vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:zoomIn .45s cubic-bezier(.2,.8,.2,1) both}
+  #lbMedia iframe{width:min(960px,100%);aspect-ratio:16/9;max-height:82vh;border:0;border-radius:12px;background:#000}
+  #lbMedia video{cursor:auto}
+
+  /* vídeos */
+  .vthumb{position:relative;display:flex;align-items:center;justify-content:center;min-height:140px;width:100%;height:100%;
+    background:radial-gradient(circle at 50% 40%,#2a2440,#100e18);cursor:pointer;overflow:hidden}
+  .vthumb img,.vthumb video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .vthumb .play{position:absolute;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;padding-left:4px;
+    background:rgba(11,10,18,.7);border:2px solid var(--gold);color:var(--gold2);font-size:20px;box-shadow:0 6px 24px rgba(0,0,0,.5);
+    transition:transform .15s}
+  .vthumb:hover .play{transform:scale(1.1)}
+  .thumb .vthumb{min-height:200px;max-height:340px}
+  .shot .vthumb{aspect-ratio:1}
+  .opt-img .vthumb{min-height:180px;max-height:260px}
+  .w-img{display:block;max-width:420px;margin:0 auto 12px;border-radius:12px;overflow:hidden;cursor:zoom-in;animation:zoomIn .9s cubic-bezier(.2,.8,.2,1) both}
+  .w-img img{display:block;width:100%;max-height:320px;object-fit:contain}
+  .w-img .vthumb{min-height:220px}
+  .ed-img{width:56px;height:56px;flex:none;border-radius:8px;overflow:hidden;cursor:zoom-in}
+  .ed-img img{width:100%;height:100%;object-fit:cover}
+  .ed-img .vthumb{min-height:0}
+  .ed-img .play{width:26px;height:26px;font-size:11px;border-width:1px}
+  .up-prog{margin-top:10px}
+  .up-prog .t{height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+  .up-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .3s}
+  .up-prog span{display:block;font-size:13px;color:var(--gold);margin-top:6px}
+  .lightbox p{margin-top:12px;color:var(--text);text-align:center;max-width:600px}
+  .lb-close{position:absolute;top:16px;right:16px;font-size:16px}
+
+  /* ============ votação de finalistas ============ */
+  .opts{margin-top:12px;display:grid;gap:8px}
+  .opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card2);border:1px solid var(--line);
+    cursor:pointer;transition:border-color .15s,background .15s,transform .12s;min-height:48px}
+  .opt:active{transform:scale(.98)}
+  .opt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .opt.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(233,196,106,.2),rgba(233,196,106,.06));animation:pop .35s ease}
+  .opt.on .opt-txt{color:var(--gold2);font-weight:600}
+  .opt.has-img{flex-direction:column;align-items:stretch}
+  .opt-img{position:relative;border-radius:10px;overflow:hidden;background:var(--bg2)}
+  .opt-img img{display:block;width:100%;max-height:260px;object-fit:contain}
+  .opt-img .zoom{position:absolute;top:6px;right:6px}
+  .opt-txt{font-size:15px;word-break:break-word}
+  .voters-row{margin-top:12px}
+  .voters-t{font-size:13px;color:var(--muted);font-weight:600}
+  #finalEditor{margin-bottom:30px}
+  .ed-row{display:flex;align-items:center;gap:10px;margin-top:8px;padding:6px;border-radius:12px;border:1px solid transparent}
+  .ed-row.on{border-color:rgba(233,196,106,.45);background:rgba(233,196,106,.06)}
+  .ed-row input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
+  .ed-row .ed-text{margin-top:0}
+
+  @media (max-width:480px){ .bar{grid-template-columns:84px 1fr 24px} .who .lbl{display:none} .gallery{grid-template-columns:1fr 1fr} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} .reveal{opacity:1;transform:none} }
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<main>
+
+  <!-- TELA 1: quem é você -->
+  <section id="s-intro" class="wrap">
+    <header class="hero">
+      <div class="trophy" aria-hidden="true">🏆</div>
+      <div class="eyebrow">Réveillon · edição 2026</div>
+      <h1 class="title">Prêmios da <em>Resenha</em></h1>
+      <p class="sub">A premiação mais injusta e mais justa do ano. Vote com o coração (e com as provas).</p>
+    </header>
+    <div class="panel">
+      <h2>Quem é você?</h2>
+      <p>É só pra cada um votar uma vez. Se votar de novo, o voto antigo é substituído.</p>
+      <div class="chips" id="voterChips" role="radiogroup" aria-label="Seu nome"></div>
+      <div class="row"><button class="btn block" id="startBtn" disabled>Começar a votar →</button></div>
+      <div class="demo hidden" id="demoNote">Modo demonstração: os votos ficam só neste navegador. Cole a URL do Apps Script em <code>SCRIPT_URL</code> pra valer de verdade.</div>
+    </div>
+  </section>
+
+  <!-- TELA 2: cédula -->
+  <section id="s-ballot" class="hidden">
+    <div class="topbar"><div class="wrap">
+      <div class="who"><span class="lbl">Votando como</span> <b id="whoName"></b><button id="switchBtn">trocar</button></div>
+      <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+      <div class="count" id="progCount"></div>
+    </div></div>
+    <div class="wrap" id="ballot"></div>
+    <div class="footer-cta"><div class="wrap">
+      <button class="btn block" id="submitBtn">Enviar meus votos 🥂</button>
+    </div></div>
+  </section>
+
+  <!-- TELA 3: enviado -->
+  <section id="s-done" class="wrap hidden">
+    <header class="hero">
+      <div class="trophy" aria-hidden="true">🥂</div>
+      <div class="eyebrow">Voto registrado</div>
+      <h1 class="title">Valeu, <em id="doneName"></em>!</h1>
+      <p class="sub" id="doneSub">Agora é segurar o segredo até a virada.</p>
+      <div class="row" style="justify-content:center;margin-top:22px">
+        <button class="btn ghost" id="editBtn">Revisar meus votos</button>
+      </div>
+    </header>
+  </section>
+
+  <!-- APURAÇÃO -->
+  <section id="s-results" class="wrap hidden">
+    <header class="hero">
+      <div class="trophy" aria-hidden="true">🎬</div>
+      <div class="eyebrow">Apuração oficial</div>
+      <h1 class="title">E o prêmio <em>vai para…</em></h1>
+    </header>
+    <div class="panel" id="loginPanel">
+      <h2>Senha da apuração</h2>
+      <p>Só quem organiza vê os resultados.</p>
+      <input class="field" id="pwd" type="password" placeholder="senha" autocomplete="off">
+      <div class="row"><button class="btn" id="loadBtn">Abrir a urna</button></div>
+      <div class="msg" id="loginMsg"></div>
+    </div>
+    <div id="resultsBody" class="hidden">
+      <div class="panel">
+        <h2 id="votedCount"></h2>
+        <div class="voters" id="votersList"></div>
+        <div class="row">
+          <button class="btn" id="faseBtn">Abrir a votação</button>
+          <button class="btn ghost" id="editFinalBtn">Montar finalistas</button>
+          <button class="btn ghost" id="revealAll">Revelar tudo</button>
+          <button class="btn ghost" id="copyBtn">Copiar resultados</button>
+          <button class="btn ghost" id="reloadBtn">Atualizar</button>
+        </div>
+      </div>
+      <div id="finalEditor" class="hidden"></div>
+      <div id="results"></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="lightbox" class="lightbox hidden" tabindex="-1" role="dialog" aria-label="Imagem em tela cheia">
+  <div id="lbMedia"></div>
+  <p id="lbCap"></p>
+  <button class="mini lb-close" type="button" aria-label="Fechar">✕</button>
+</div>
+
+<script>
+/* ============ CONFIGURAÇÃO ============
+   Cole aqui a URL do App da Web do Apps Script (termina em /exec).
+   Vazia = modo demonstração (salva só no navegador). */
+const SCRIPT_URL = "";
+
+const AMIGOS = ["Breno","Tucho","Debre","Paulo","Lopes","Anna Giulia","Tainá","Diego","Marco"];
+
+// tipo: "pessoa" (1 nome) | "dupla" (2 nomes) | "texto" (livre) | "midia" (livre + anexo; "i" imagem, "v" vídeo)
+const SECOES = [
+  { titulo:"Os Rolês", emoji:"🍻", sub:"Os momentos que fizeram 2026.", cats:[
+    ["role","Rolê do Ano","Melhor rolê de 2026.","texto"],
+    ["after","After do Ano","Melhor continuação de rolê.","texto"],
+    ["inesperado","Rolê Inesperado do Ano","Aquele que ninguém imaginava que aconteceria.","texto"],
+    ["historia","História de Bar do Ano","Melhor história envolvendo uma saída.","texto"],
+    ["mico","Mico do Ano","Maior vergonha pública.","texto"],
+    ["poscreditos","Cena Pós-Créditos do Ano","Aquele momento quando todo mundo achava que o rolê já tinha acabado.","texto"],
+    ["bebida","Bebida do Ano","A bebida oficial (ou a culpada) de 2026.","texto"],
+    ["jogo","Jogo do Ano","O jogo que mais rodou no grupo.","texto"],
+  ]},
+  { titulo:"Os Personagens", emoji:"🎭", sub:"Toque num nome. O “por quê” é opcional, mas rende na revelação.", cats:[
+    ["pt","PT do Ano","Dispensa explicações.","pessoa"],
+    ["ressaca","Ressaca do Ano","Quem mais sofreu no dia seguinte.","pessoa"],
+    ["desaparecido","Desaparecido do Ano","Quem mais sumiu durante o ano.","pessoa"],
+    ["bebado","Bêbado do Ano","Maior apreciador de bebidas.","pessoa"],
+    ["personagem","Personagem do Ano","Quem mais protagonizou acontecimentos.","pessoa"],
+    ["sincericidio","Sincericídio do Ano","Quem fala o que não deveria.","pessoa"],
+    ["inimigo","Inimigo do Fim","Quem nunca aceita que a festa acabou.","pessoa"],
+    ["paimae","Pai/Mãe do Grupo","Quem cuidou de mais pessoas.","pessoa"],
+    ["caos","Agente do Caos","Quem mais causa confusão.","pessoa"],
+    ["paz","Agente da Paz","Quem apaga os incêndios que o Agente do Caos acende.","pessoa"],
+    ["influencer","Influencer do Ano","Quem mais vive de registrar e postar tudo.","pessoa"],
+    ["jornalista","Jornalista do Ano","Maior fofoqueiro.","pessoa"],
+    ["look","Look / Visual do Ano","Quem mandou bem no estilo — ou quem apareceu acabado no dia seguinte.","pessoa"],
+    ["dupla","Dupla Dinâmica do Ano","A dupla inseparável no rolê, na zoeira ou nas ideias erradas.","dupla"],
+  ]},
+  { titulo:"Amor & Caos", emoji:"💘", sub:"Sem julgamentos. Muitos julgamentos.", cats:[
+    ["ficante","Ficante do Ano","Melhor ficante.","texto"],
+    ["ficada","Ficada do Ano","Melhor ficada.","texto"],
+    ["casal","Casal do Ano","Casal que mais marcou o grupo.","dupla"],
+    ["iludido","Maior Iludido do Ano","","pessoa"],
+    ["ghosting","Ghosting do Ano","Maior sumiço amoroso.","pessoa"],
+    ["recaida","Recaída do Ano","Quem recaiu com alguém que não deveria.","pessoa"],
+    ["livramento","Livramento do Ano","Pessoa de quem alguém conseguiu escapar.","texto"],
+    ["conflito","Maior Conflito do Ano","Conflito que mais deu o que falar.","texto"],
+    ["fofoca","Fofoca Mais Quente do Ano","O assunto que parou o grupo e gerou mais debate.","texto"],
+    ["segredo","Prêmio “Isso Era Pra Ser Segredo”","O que vazou rápido dentro do próprio grupo.","texto"],
+  ]},
+  { titulo:"Os Registros", emoji:"📸", sub:"Anexe a foto ou o vídeo, cole o link ou descreva.", cats:[
+    ["foto","Foto do Ano","","midia","i"],
+    ["video","Vídeo do Ano","O vídeo que mais rodou no grupo.","midia","v"],
+    ["meme","Meme do Ano","","midia","iv"],
+    ["figurinha","Figurinha do Ano","","midia","i"],
+    ["story","Story do Ano","O story que ninguém esqueceu.","midia","iv"],
+    ["frase","Melhor Frase/Gíria do Ano","A frase ou gíria que entrou pro vocabulário do grupo.","texto"],
+    ["atrocidade","Maior Atrocidade Dita","A frase que nunca deveria ter saído da boca de alguém.","texto"],
+    ["desculpa","Migué do Ano","Melhor justificativa esfarrapada.","texto"],
+    ["noticia","Melhor Notícia do Ano","","texto"],
+  ]},
+  { titulo:"O Oscar", emoji:"🎬", sub:"A academia está de olho.", cats:[
+    ["ator","Oscar de Melhor Ator","Quem melhor interpretou um personagem.","pessoa"],
+    ["coadjuvante","Oscar de Melhor Coadjuvante","Quem sempre aparece nas histórias, mas nunca é protagonista.","pessoa"],
+    ["roteiro","Oscar de Melhor Roteiro","Quem teve a história mais absurda.","pessoa"],
+    ["direcao","Oscar de Melhor Direção","Quem arquitetou o melhor plano.","pessoa"],
+    ["plot","Oscar de Melhor Plot Twist","Acontecimento mais inesperado.","texto"],
+    ["trilha","Oscar de Melhor Trilha Sonora","Música que marcou o ano.","texto"],
+    ["documentario","Oscar de Melhor Documentário","Melhor sequência de registros de um acontecimento.","midia","v"],
+  ]},
+];
+const CATS = SECOES.flatMap(s => s.cats.map(([id,titulo,desc,tipo,aceita]) => ({id,titulo,desc,tipo,aceita:aceita||"",secao:s.titulo})));
+const DEMO = !SCRIPT_URL;
+const DRAFT_KEY = "premios2026:rascunho:";
+const DEMO_KEY = "premios2026:demo-votos";
+
+/* ============ armazenamento seguro (aba privada, prévia data:) ============ */
+const mem = {};
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch{ return k in mem ? mem[k] : null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch{ mem[k]=String(v); } },
+};
+
+/* ============ utilidades ============ */
+const $ = s => document.querySelector(s);
+const el = (tag, attrs={}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) n.append(k);
+  return n;
+};
+const REDUZIR = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const io = "IntersectionObserver" in window
+  ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.08})
+  : null;
+function animarEntrada(root){
+  root.querySelectorAll(".cat,.res-cat,.section-title,.section-sub").forEach(n => {
+    if (!io || REDUZIR) return; n.classList.add("reveal"); io.observe(n);
+  });
+}
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),2600); }
+function show(id){ for (const s of ["#s-intro","#s-ballot","#s-done","#s-results"]) $(s).classList.toggle("hidden", s!==id); window.scrollTo(0,0); }
+
+/* ============ estado ============ */
+// Fase 1 = Indicações (só categorias de texto/imagem). Fase 2 = Votação (pessoas + finalistas).
+let eleitor = null;
+let fase = 1;
+let finalistas = {};            // categoria -> [{texto, imagem}]
+let respostas = {};             // rascunho da fase atual
+const DEMO_FINAL_KEY = "premios2026:demo-final", DEMO_CFG_KEY = "premios2026:demo-config";
+
+const draftKey = () => DRAFT_KEY + "f" + fase + ":" + eleitor;
+function loadDraft(){ try{ respostas = JSON.parse(store.get(draftKey())) || {}; }catch{ respostas = {}; } }
+function saveDraft(){ store.set(draftKey(), JSON.stringify(respostas)); }
+const resp = id => (respostas[id] ||= {pessoas:[], texto:"", porque:""});
+const livre = c => c.tipo === "texto" || c.tipo === "midia";
+const opcoes = c => (finalistas[c.id] || []).filter(f => f && (f.texto || f.imagem || f.video));
+const catsDaFase = () => fase === 1 ? CATS.filter(livre) : CATS.filter(c => !livre(c) || opcoes(c).length);
+const filled = c => { const r = respostas[c.id]; if(!r) return false;
+  if (livre(c)) return fase === 2 ? Number.isInteger(r.escolha) : (r.texto.trim().length>0 || !!r.imagem || !!r.video);
+  return c.tipo==="dupla" ? r.pessoas.length===2 : r.pessoas.length===1; };
+
+const TEXTOS = {
+  1: { eyebrow:"Fase 1 · Indicações", sub:"Manda as fotos, memes, frases e histórias do ano. A votação vem depois.",
+       start:"Mandar minhas indicações →", submit:"Enviar indicações 📨", done:"Indicações enviadas! Fica de olho que a votação abre em breve." },
+  2: { eyebrow:"Fase 2 · Votação", sub:"Agora é votar em tudo: quem leva cada prêmio e os finalistas de cada categoria.",
+       start:"Começar a votar →", submit:"Enviar meus votos 🥂", done:"Agora é segurar o segredo até a virada." },
+};
+function aplicarFase(){
+  const t = TEXTOS[fase];
+  $("#s-intro .eyebrow").textContent = t.eyebrow; $("#s-intro .sub").textContent = t.sub;
+  $("#startBtn").textContent = t.start; $("#submitBtn").textContent = t.submit;
+}
+
+/* ============ servidor ============ */
+async function carregarEstado(){
+  if (DEMO) { const cfg = JSON.parse(store.get(DEMO_CFG_KEY) || "{}"); fase = cfg.fase === 2 ? 2 : 1; finalistas = cfg.finalistas || {}; return; }
+  const j = await (await fetch(SCRIPT_URL+"?acao=estado")).json();
+  if (!j.ok) throw new Error(j.erro || "erro");
+  fase = j.fase === 2 ? 2 : 1; finalistas = j.finalistas || {};
+}
+// POST pro Apps Script; se o navegador bloquear a leitura da resposta, envia mesmo assim (no-cors).
+async function postar(obj){
+  const body = JSON.stringify(obj), headers = {"Content-Type":"text/plain;charset=utf-8"};
+  try {
+    const j = await (await fetch(SCRIPT_URL,{method:"POST",headers,body})).json();
+    if (!j.ok) throw Object.assign(new Error(j.erro || "erro"), {servidor:true});
+    return j;
+  } catch (e) {
+    if (e.servidor) throw e;
+    await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers,body});
+    return null;
+  }
+}
+
+/* ============ imagens ============ */
+// Reduz a imagem no celular antes de enviar (~200 KB).
+async function comprimir(file, max){
+  if (!file.type.startsWith("image/")) throw new Error("Isso não é uma imagem.");
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(img.naturalWidth*k); cv.height = Math.round(img.naturalHeight*k);
+    const cx = cv.getContext("2d");
+    let out = (cx.drawImage(img,0,0,cv.width,cv.height), cv.toDataURL("image/webp", .82));
+    if (!out.startsWith("data:image/webp")) {   // Safari antigo: JPEG sobre fundo escuro
+      cx.globalCompositeOperation = "destination-over"; cx.fillStyle = "#14121f"; cx.fillRect(0,0,cv.width,cv.height);
+      out = cv.toDataURL("image/jpeg", .82);
+    }
+    if (out.length > 2_500_000) throw new Error("Imagem grande demais.");
+    return out;
+  } finally { URL.revokeObjectURL(url); }
+}
+// Converte o que veio do servidor em algo que dá pra mostrar com segurança.
+function srcImagem(v){
+  if (typeof v !== "string") return null;
+  if (/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(v)) return v;
+  if (/^[\w-]{20,}$/.test(v)) return "https://drive.google.com/thumbnail?id="+v+"&sz=w1600";
+  return null;
+}
+const linkImagem = v => /^[\w-]{20,}$/.test(v||"") ? "https://drive.google.com/file/d/"+v+"/view" : (v ? "(só no modo demonstração)" : "");
+function abrirNaTela(midia, legenda){
+  const m = $("#lbMedia"); m.textContent = ""; m.append(midia);
+  $("#lbCap").textContent = legenda || ""; $("#lightbox").classList.remove("hidden"); $("#lightbox").focus();
+}
+const abrirImagem = (src, legenda) => abrirNaTela(el("img",{src,alt:legenda||""}), legenda);
+
+/* ============ vídeos ============ */
+const ehDrive = v => /^[\w-]{20,}$/.test(v||"");
+const ehDemo = v => /^demo:blob:/.test(v||"");
+const videoOk = v => ehDrive(v) || ehDemo(v);
+function abrirVideo(v, legenda){
+  if (ehDemo(v)) abrirNaTela(el("video",{src:v.slice(5),controls:"",autoplay:"",playsinline:""}), legenda);
+  else if (ehDrive(v)) abrirNaTela(el("iframe",{src:"https://drive.google.com/file/d/"+v+"/preview",allow:"autoplay; fullscreen",allowfullscreen:"",title:legenda||"Vídeo"}), legenda);
+}
+const temMidia = f => !!(f && (srcImagem(f.imagem) || videoOk(f.video)));
+function abrirMidia(f){ const src = srcImagem(f.imagem); if (src) abrirImagem(src, f.texto); else if (videoOk(f.video)) abrirVideo(f.video, f.texto); }
+// Miniatura de uma resposta/finalista (imagem ou vídeo). clicavel=false deixa o clique pro elemento de fora.
+function miniatura(f, clicavel=true){
+  if (!f) return null;
+  const abrir = clicavel ? (e => { e.stopPropagation(); abrirMidia(f); }) : null;
+  const src = srcImagem(f.imagem);
+  if (src) { const im = el("img",{src,alt:f.texto||"",loading:"lazy"}); if (abrir) im.addEventListener("click", abrir); return im; }
+  if (!videoOk(f.video)) return null;
+  const box = el("div",{class:"vthumb"});
+  if (abrir) box.addEventListener("click", abrir);
+  if (ehDemo(f.video)) box.append(el("video",{src:f.video.slice(5)+"#t=0.5",muted:"",preload:"metadata",playsinline:""}));
+  else { const im = el("img",{src:"https://drive.google.com/thumbnail?id="+f.video+"&sz=w800",alt:"",loading:"lazy"}); im.onerror = () => im.remove(); box.append(im); }
+  box.append(el("span",{class:"play","aria-hidden":"true",text:"▶"}));
+  return box;
+}
+
+// Envio de vídeo em pedaços de 4 MB (o Apps Script emenda tudo num arquivo do seu Drive).
+const MAX_VIDEO = 300*1048576, PARTE = 4*1048576;
+let uploadsAtivos = 0;
+const blobBase64 = b => new Promise((ok, erro) => { const fr = new FileReader();
+  fr.onload = () => ok(String(fr.result).split(",")[1] || ""); fr.onerror = () => erro(fr.error); fr.readAsDataURL(b); });
+async function postarLendo(obj){
+  const j = await (await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(obj)})).json();
+  if (!j.ok) throw new Error(j.erro || "erro"); return j;
+}
+async function enviarVideo(file, cat, prog){
+  if (DEMO) { for (let p = 0; p <= 1; p += .25) { prog(p); await esperar(120); } return "demo:"+URL.createObjectURL(file); }
+  const {uploadId} = await postarLendo({acao:"video_inicio", eleitor, cat, nome:file.name, mime:file.type||"video/mp4", tamanho:file.size});
+  for (let ini = 0; ini < file.size; ini += PARTE) {
+    const dados = await blobBase64(file.slice(ini, ini+PARTE));
+    let j, tent = 0;
+    for (;;) { try { j = await postarLendo({acao:"video_parte", uploadId, inicio:ini, dados}); break; }
+               catch (e) { if (++tent >= 3) throw e; await esperar(1500*tent); } }
+    prog(Math.min(1, (ini+PARTE)/file.size));
+    if (j.id) return j.id;
+  }
+  throw new Error("o envio não terminou");
+}
+
+/* ============ tela 1 ============ */
+function renderIntro(){
+  const box = $("#voterChips"); box.textContent = "";
+  for (const nome of AMIGOS) {
+    box.append(el("button",{class:"chip"+(eleitor===nome?" on":""),role:"radio","aria-checked":String(eleitor===nome),text:nome,
+      onclick:()=>{ eleitor=nome; renderIntro(); $("#startBtn").disabled=false; }}));
+  }
+  $("#demoNote").classList.toggle("hidden", !DEMO);
+}
+$("#startBtn").onclick = () => { if(!eleitor) return; store.set("premios2026:eu", eleitor); loadDraft(); renderBallot(); show("#s-ballot"); };
+$("#switchBtn").onclick = () => { show("#s-intro"); renderIntro(); };
+
+/* ============ cédula ============ */
+function renderBallot(){
+  $("#whoName").textContent = eleitor;
+  const root = $("#ballot"); root.textContent = "";
+  const daFase = new Set(catsDaFase().map(c => c.id));
+  let n = 0;
+  for (const s of SECOES) {
+    const cats = s.cats.map(([id]) => CATS.find(c => c.id === id)).filter(c => daFase.has(c.id));
+    if (!cats.length) continue;
+    const sub = fase === 1 ? (s.sub1 || s.sub) : cats.every(livre) ? "Escolha um finalista em cada categoria." : s.sub;
+    root.append(el("h2",{class:"section-title"}, el("span",{"aria-hidden":"true",text:s.emoji}), s.titulo));
+    root.append(el("p",{class:"section-sub",text:sub}));
+    for (const c of cats) root.append(renderCat(c, ++n));
+  }
+  if (!n) root.append(el("p",{class:"empty",text:"Nada pra votar ainda."}));
+  root.append(el("div",{style:"height:30px"}));
+  animarEntrada(root);
+  updateProgress();
+}
+
+function renderCat(c, n){
+  const card = el("article",{class:"cat"+(filled(c)?" done":""),id:"cat-"+c.id});
+  card.append(el("h3",{}, el("span",{class:"num",text:String(n).padStart(2,"0")}), c.titulo));
+  if (c.desc) card.append(el("p",{class:"desc",text:c.desc}));
+  const r = resp(c.id);
+  const refresh = () => { card.classList.toggle("done", filled(c)); saveDraft(); updateProgress(); };
+
+  if (livre(c) && fase === 2) {
+    // Votação: escolher um finalista
+    const lista = el("div",{class:"opts"});
+    const draw = () => {
+      lista.textContent = "";
+      opcoes(c).forEach((f, i) => {
+        const on = r.escolha === i, mini = miniatura(f, false);
+        const escolher = () => { r.escolha = on ? null : i; draw(); refresh(); };
+        const opt = el("div",{class:"opt"+(on?" on":"")+(mini?" has-img":""),role:"button",tabindex:"0","aria-pressed":String(on),
+          onclick:escolher, onkeydown:e=>{ if (e.key==="Enter"||e.key===" ") { e.preventDefault(); escolher(); } }});
+        if (mini) opt.append(el("div",{class:"opt-img"}, mini,
+          el("button",{class:"mini zoom",type:"button","aria-label":f.video?"Assistir":"Ver em tela cheia",text:f.video?"▶ assistir":"⤢",onclick:e=>{ e.stopPropagation(); abrirMidia(f); }})));
+        opt.append(el("span",{class:"opt-txt",text:f.texto || (f.video ? "Vídeo " : "Finalista ")+(i+1)}));
+        lista.append(opt);
+      });
+    };
+    draw(); card.append(lista);
+  } else if (livre(c)) {
+    // Indicações: texto livre e, em algumas, imagem
+    if (c.tipo === "midia") {
+      const aceitaImg = c.aceita.includes("i"), aceitaVid = c.aceita.includes("v");
+      const accept = [aceitaImg && "image/*", aceitaVid && "video/*"].filter(Boolean).join(",");
+      const rotulo = aceitaImg && aceitaVid ? "📎 Anexar foto ou vídeo" : aceitaVid ? "🎬 Anexar vídeo" : "📎 Anexar imagem";
+      const area = el("div",{class:"upload"});
+      const input = el("input",{type:"file",accept,class:"hidden","aria-label":rotulo+" — "+c.titulo});
+      const barra = el("div",{class:"up-prog hidden"}, el("div",{class:"t"}, el("i")), el("span"));
+      const progresso = p => { barra.classList.remove("hidden"); barra.querySelector("i").style.width = (p*100).toFixed(0)+"%";
+        barra.querySelector("span").textContent = p < 1 ? `Enviando vídeo… ${(p*100).toFixed(0)}%` : "Vídeo enviado ✓"; };
+      const draw = () => {
+        area.textContent = "";
+        const mini = miniatura(r);
+        if (mini) area.append(el("div",{class:"thumb"}, mini, el("div",{class:"thumb-actions"},
+            el("button",{class:"mini",type:"button",text:"Trocar",onclick:()=>input.click()}),
+            el("button",{class:"mini",type:"button",text:"Remover",onclick:()=>{ delete r.imagem; delete r.video; barra.classList.add("hidden"); draw(); refresh(); }}))));
+        else area.append(el("button",{class:"btn ghost attach",type:"button",text:rotulo,onclick:()=>input.click()}));
+        area.append(input);
+      };
+      input.addEventListener("change", async () => {
+        const f = input.files && input.files[0]; input.value = ""; if (!f) return;
+        const ehVid = f.type.startsWith("video/");
+        if (ehVid ? !aceitaVid : !aceitaImg) { toast(aceitaVid ? "Aqui é só vídeo." : "Aqui é só imagem."); return; }
+        area.classList.add("loading"); uploadsAtivos++;
+        try {
+          if (ehVid) {
+            if (f.size > MAX_VIDEO) throw new Error(`o vídeo passa de ${MAX_VIDEO/1048576} MB. Corta um pedaço ou cola o link.`);
+            progresso(0);
+            const id = await enviarVideo(f, c.id, progresso);
+            delete r.imagem; r.video = id;
+          } else { r.imagem = await comprimir(f, c.id === "figurinha" ? 512 : 1400); delete r.video; barra.classList.add("hidden"); }
+          draw(); refresh();
+        } catch (e) { barra.classList.add("hidden"); toast("Não deu pra anexar: "+e.message); }
+        finally { area.classList.remove("loading"); uploadsAtivos--; }
+      });
+      draw(); card.append(area, barra);
+    }
+    const ta = el("textarea",{class:"field",rows:"2",maxlength:"400",placeholder:c.tipo==="midia"?"Legenda, link ou descrição (opcional se anexar)…":"Sua indicação…","aria-label":c.titulo});
+    ta.value = r.texto;
+    ta.addEventListener("input",()=>{ r.texto = ta.value; refresh(); });
+    card.append(ta);
+  } else {
+    // Votação: pessoa ou dupla
+    const max = c.tipo === "dupla" ? 2 : 1;
+    if (max===2) card.append(el("p",{class:"hint",text:"Escolha 2 nomes"}));
+    const chips = el("div",{class:"chips"});
+    const draw = () => {
+      chips.textContent = "";
+      for (const nome of AMIGOS) {
+        const on = r.pessoas.includes(nome);
+        chips.append(el("button",{class:"chip"+(on?" on":""),"aria-pressed":String(on),text:nome,onclick:()=>{
+          if (on) r.pessoas = r.pessoas.filter(p=>p!==nome);
+          else if (max===1) r.pessoas = [nome];
+          else { r.pessoas = [...r.pessoas, nome].slice(-2); }
+          draw(); refresh();
+        }}));
+      }
+    };
+    draw();
+    card.append(chips);
+    const why = el("input",{class:"field why",type:"text",maxlength:"200",placeholder:"Por quê? (opcional)","aria-label":"Por quê — "+c.titulo});
+    why.value = r.porque;
+    why.addEventListener("input",()=>{ r.porque = why.value; saveDraft(); });
+    card.append(why);
+  }
+  return card;
+}
+
+function updateProgress(){
+  const cats = catsDaFase(), done = cats.filter(filled).length;
+  $("#progBar").style.width = (cats.length ? done/cats.length*100 : 0)+"%";
+  $("#progCount").textContent = done+"/"+cats.length;
+  $("#submitBtn").classList.toggle("ready", cats.length > 0 && done === cats.length);
+}
+
+/* ============ envio ============ */
+function payload(){
+  const out = {};
+  for (const c of catsDaFase()) {
+    if (!filled(c)) continue;
+    const r = respostas[c.id];
+    if (livre(c) && fase === 2) out[c.id] = {escolha:r.escolha};
+    else if (livre(c)) { out[c.id] = {texto:r.texto.trim()};
+      if (c.tipo==="midia" && r.imagem) out[c.id].imagem = r.imagem;
+      if (c.tipo==="midia" && videoOk(r.video)) out[c.id].video = r.video; }
+    else out[c.id] = {pessoas:[...r.pessoas], porque:r.porque.trim()};
+  }
+  return out;
+}
+function legivel(p){
+  return CATS.filter(c=>p[c.id]).map(c=>{
+    const r = p[c.id];
+    if (r.pessoas) return c.titulo+": "+r.pessoas.join(" & ")+(r.porque?" — "+r.porque:"");
+    if (Number.isInteger(r.escolha)) { const f = opcoes(c)[r.escolha] || {}; return c.titulo+": "+(f.texto || "[finalista "+(r.escolha+1)+"]"); }
+    return c.titulo+": "+r.texto+(r.imagem?" [imagem]":"")+(r.video?" [vídeo: "+linkImagem(r.video)+"]":"");
+  }).join("\n");
+}
+// Nas indicações as imagens vão separadas; o script salva no Drive e grava só o id.
+function corpoIndicacoes(p){
+  const semImg = {}, imagens = {};
+  for (const [id, r] of Object.entries(p)) {
+    if (r.imagem) { imagens[id] = r.imagem; const {imagem, ...resto} = r; semImg[id] = resto; }
+    else semImg[id] = r;
+  }
+  return {eleitor, respostas:semImg, imagens, legivel:legivel(p)};
+}
+
+$("#submitBtn").onclick = async () => {
+  const p = payload(), total = catsDaFase().length;
+  const qtd = Object.keys(p).length;
+  if (uploadsAtivos) { toast("Espera o vídeo terminar de enviar ⏳"); return; }
+  if (qtd === 0) { toast("Responda pelo menos uma categoria 😅"); return; }
+  if (qtd < total && !confirm(`Você respondeu ${qtd} de ${total} categorias. Enviar assim mesmo?`)) return;
+  const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = "Enviando…";
+  try {
+    if (DEMO) {
+      const key = fase === 1 ? DEMO_KEY : DEMO_FINAL_KEY;
+      const all = JSON.parse(store.get(key) || "{}");
+      all[eleitor] = {eleitor, data:new Date().toISOString(), respostas:p};
+      store.set(key, JSON.stringify(all));
+    } else if (fase === 1) await postar(corpoIndicacoes(p));
+    else await postar({acao:"final", eleitor, respostas:p, legivel:legivel(p)});
+    $("#doneName").textContent = eleitor;
+    $("#doneSub").textContent = `${qtd} de ${total} categorias. ${TEXTOS[fase].done}`;
+    show("#s-done"); fogos();
+  } catch (e) {
+    toast("Não deu pra enviar: "+e.message+". Tenta de novo?");
+  } finally { btn.disabled = false; btn.textContent = TEXTOS[fase].submit; }
+};
+$("#editBtn").onclick = () => { renderBallot(); show("#s-ballot"); };
+
+/* ============ apuração ============ */
+let indicacoes = [], final = [];
+async function carregar(){
+  const msg = $("#loginMsg"); msg.className = "msg"; msg.textContent = "Abrindo a urna…";
+  try {
+    if (DEMO) {
+      indicacoes = Object.values(JSON.parse(store.get(DEMO_KEY) || "{}"));
+      final = Object.values(JSON.parse(store.get(DEMO_FINAL_KEY) || "{}"));
+      await carregarEstado();
+    } else {
+      const j = await (await fetch(SCRIPT_URL+"?senha="+encodeURIComponent($("#pwd").value))).json();
+      if (!j.ok) throw new Error(j.erro==="senha" ? "Senha errada." : (j.erro||"Erro"));
+      indicacoes = j.votos || []; final = j.final || [];
+      fase = j.fase === 2 ? 2 : 1; finalistas = j.finalistas || {};
+    }
+    msg.textContent = "";
+    $("#loginPanel").classList.add("hidden"); $("#resultsBody").classList.remove("hidden");
+    renderResults();
+  } catch (e) { msg.className = "msg err"; msg.textContent = e.message || "Falhou."; }
+}
+$("#loadBtn").onclick = carregar;
+$("#pwd").addEventListener("keydown", e => { if (e.key==="Enter") carregar(); });
+$("#reloadBtn").onclick = carregar;
+
+async function salvarConfig(mudanca){
+  if (DEMO) {
+    const cfg = JSON.parse(store.get(DEMO_CFG_KEY) || "{}");
+    store.set(DEMO_CFG_KEY, JSON.stringify(Object.assign(cfg, mudanca)));
+  } else await postar(Object.assign({acao:"config", senha:$("#pwd").value}, mudanca));
+  await carregar();
+}
+
+$("#faseBtn").onclick = async () => {
+  if (fase === 1) {
+    const semFinal = CATS.filter(c => livre(c) && !opcoes(c).length).length;
+    const aviso = semFinal ? `\n\n${semFinal} categorias de texto/imagem ainda estão sem finalistas e vão ficar de fora da votação.` : "";
+    if (!confirm("Fechar as indicações e abrir a votação?"+aviso)) return;
+    await salvarConfig({fase:2}); toast("Votação aberta! 🗳️");
+  } else {
+    if (!confirm("Voltar pra fase de indicações? A votação fica pausada (os votos já feitos continuam salvos).")) return;
+    await salvarConfig({fase:1}); toast("Indicações reabertas.");
+  }
+};
+$("#editFinalBtn").onclick = () => { renderEditor(); $("#finalEditor").scrollIntoView({behavior:"smooth"}); };
+
+// Editor de finalistas: marca até 5 indicações por categoria e edita o texto pra juntar repetidas.
+function renderEditor(){
+  const box = $("#finalEditor"); box.textContent = ""; box.classList.remove("hidden");
+  box.append(el("h2",{class:"section-title",text:"✂️ Montar finalistas"}),
+    el("p",{class:"section-sub",text:"Marque até 5 por categoria. Edite o texto pra juntar respostas repetidas num finalista só."}));
+  const chave = f => (f.texto||"").trim().toLowerCase()+"|"+(f.imagem||"")+"|"+(f.video||"");
+  const estado = {};
+  for (const c of CATS.filter(livre)) {
+    const itens = opcoes(c).map(f => ({on:true, texto:f.texto||"", imagem:f.imagem||null, video:f.video||null}));
+    const vistos = new Set(itens.map(chave));
+    for (const v of indicacoes) {
+      const r = v.respostas && v.respostas[c.id]; if (!r || (!r.texto && !r.imagem && !r.video)) continue;
+      const f = {on:false, texto:String(r.texto||""), imagem:r.imagem||null, video:r.video||null};
+      if (!vistos.has(chave(f))) { vistos.add(chave(f)); itens.push(f); }
+    }
+    estado[c.id] = itens;
+    const card = el("article",{class:"res-cat"}); card.append(el("h3",{text:c.titulo}));
+    const cont = el("p",{class:"hint"});
+    const upd = () => { cont.textContent = `${itens.filter(f=>f.on).length}/5 finalistas`; };
+    if (!itens.length) card.append(el("p",{class:"empty",text:"Sem indicações ainda."}));
+    itens.forEach(f => {
+      const cb = el("input",{type:"checkbox","aria-label":"Finalista"}); cb.checked = f.on;
+      cb.addEventListener("change", () => {
+        if (cb.checked && itens.filter(x=>x.on).length >= 5) { cb.checked = false; toast("Máximo de 5 finalistas."); return; }
+        f.on = cb.checked; row.classList.toggle("on", f.on); upd();
+      });
+      const tx = el("input",{class:"field ed-text",type:"text",maxlength:"200",placeholder:"(sem texto)"}); tx.value = f.texto;
+      tx.addEventListener("input", () => { f.texto = tx.value; });
+      const mini = miniatura(f);
+      const row = el("div",{class:"ed-row"+(f.on?" on":"")}, cb, mini ? el("div",{class:"ed-img"}, mini) : null, tx);
+      card.append(row);
+    });
+    card.append(cont); upd(); box.append(card);
+  }
+  const salvar = el("button",{class:"btn",text:"Salvar finalistas",onclick: async () => {
+    const novo = {};
+    for (const [id, itens] of Object.entries(estado)) {
+      const sel = itens.filter(f => f.on && (f.texto.trim() || f.imagem || f.video)).map(f => ({texto:f.texto.trim(), imagem:f.imagem, video:f.video}));
+      if (sel.length) novo[id] = sel;
+    }
+    salvar.disabled = true;
+    try { await salvarConfig({finalistas:novo}); toast("Finalistas salvos ✅"); }
+    catch (e) { toast("Não salvou: "+e.message); }
+    finally { salvar.disabled = false; }
+  }});
+  box.append(el("div",{class:"row"}, salvar, el("button",{class:"btn ghost",text:"Fechar",onclick:()=>box.classList.add("hidden")})));
+}
+
+function apurar(c){
+  const contagem = new Map(), porques = [], textos = [];
+  const ops = livre(c) ? opcoes(c) : [];
+  if (livre(c)) for (const v of indicacoes) {
+    const r = v.respostas && v.respostas[c.id];
+    if (r && (r.texto || r.imagem || r.video)) textos.push({texto:String(r.texto||""), imagem:r.imagem||null, video:r.video||null});
+  }
+  for (const v of final) {
+    const r = v.respostas && v.respostas[c.id]; if (!r) continue;
+    let chave;
+    if (livre(c)) { if (!ops[r.escolha]) continue; chave = String(r.escolha); }
+    else {
+      const pessoas = (r.pessoas||[]).map(String);
+      chave = c.tipo==="dupla" ? [...pessoas].sort().join(" & ") : pessoas[0];
+      if (!chave) continue;
+      if (r.porque) porques.push({quem:chave, txt:String(r.porque)});
+    }
+    contagem.set(chave, (contagem.get(chave)||0)+1);
+  }
+  const ranking = [...contagem.entries()].sort((a,b)=>b[1]-a[1]);
+  const top = ranking.length ? ranking[0][1] : 0;
+  const vencedores = ranking.filter(([,n])=>n===top).map(([k])=>k);
+  const rotulo = k => livre(c) ? (ops[+k].texto || (ops[+k].video ? "Vídeo " : "Imagem ")+(+k+1)) : k;
+  return {ranking, top, vencedores, porques, textos, ops, rotulo};
+}
+
+function linhaVotantes(titulo, lista){
+  const quem = new Set(lista.map(v=>v.eleitor));
+  const box = el("div",{class:"voters-row"}, el("p",{class:"voters-t",text:`${titulo}: ${quem.size}/${AMIGOS.length}`}));
+  const vl = el("div",{class:"voters"});
+  for (const a of AMIGOS) vl.append(el("span",{class:quem.has(a)?"yes":"",text:(quem.has(a)?"✓ ":"")+a}));
+  box.append(vl); return box;
+}
+
+function renderResults(){
+  $("#votedCount").textContent = fase === 1 ? "Fase 1 · Indicações abertas" : "Fase 2 · Votação aberta";
+  $("#faseBtn").textContent = fase === 1 ? "Abrir a votação 🗳️" : "Reabrir indicações";
+  const vl = $("#votersList"); vl.textContent = "";
+  vl.append(linhaVotantes("Indicações", indicacoes), linhaVotantes("Votação", final));
+
+  const root = $("#results"); root.textContent = "";
+  for (const s of SECOES) {
+    root.append(el("h2",{class:"section-title"}, el("span",{"aria-hidden":"true",text:s.emoji}), s.titulo));
+    for (const [id] of s.cats) {
+      const c = CATS.find(x=>x.id===id);
+      const card = el("article",{class:"res-cat"});
+      card.append(el("h3",{text:c.titulo}));
+      if (c.desc) card.append(el("p",{class:"desc",text:c.desc}));
+      const body = el("div",{class:"hidden"});
+      const btn = el("button",{class:"btn reveal-btn",text:"Revelar 🎉"});
+      btn.revelar = async (rapido) => {
+        if (btn.dataset.rodando) return; btn.dataset.rodando = "1";
+        if (!rapido && !REDUZIR) {
+          const drum = el("div",{class:"drum"}, el("span",{text:"🥁"}), " ", el("b",{text:"E o prêmio vai para…"}));
+          btn.replaceWith(drum); card.classList.add("suspense");
+          await esperar(2200);
+          card.classList.remove("suspense"); drum.remove();
+        } else btn.remove();
+        fillResult(c, body); body.classList.remove("hidden");
+        if (!rapido) { const r = card.getBoundingClientRect(); confetti((r.left+r.width/2)/innerWidth, Math.max(.1,(r.top+80)/innerHeight)); }
+      };
+      btn.onclick = () => btn.revelar(false);
+      card.append(btn, body);
+      root.append(card);
+    }
+  }
+  animarEntrada(root);
+}
+
+function mostrarIndicacoes(c, body, textos){
+  const comImg = textos.filter(temMidia), soTexto = textos.filter(t => !temMidia(t));
+  if (comImg.length) {
+    const g = el("div",{class:"gallery"});
+    comImg.forEach((t,i) => {
+      g.append(el("figure",{class:"shot",style:`animation-delay:${(i*.15).toFixed(2)}s`,onclick:()=>abrirMidia(t)},
+        miniatura(t, false), t.texto ? el("figcaption",{text:t.texto}) : null));
+    });
+    body.append(g);
+  }
+  if (soTexto.length) {
+    const q = el("div",{class:"quotes"});
+    soTexto.forEach((t,i) => q.append(el("div",{class:"quote",text:t.texto,style:`animation-delay:${(i*.12).toFixed(2)}s`})));
+    body.append(q);
+  }
+}
+
+function fillResult(c, body){
+  const a = apurar(c);
+  if (!a.ranking.length) {
+    if (livre(c) && a.textos.length) {
+      body.append(el("p",{class:"hint",text:"Ainda sem votos na final. As indicações foram:"}));
+      mostrarIndicacoes(c, body, a.textos);
+    } else body.append(el("p",{class:"empty",text:livre(c) ? "Ninguém indicou nada aqui." : "Ninguém votou essa."}));
+    return;
+  }
+  const w = el("div",{class:"winner"});
+  if (livre(c) && a.vencedores.length === 1) {
+    const mini = miniatura(a.ops[+a.vencedores[0]]);
+    if (mini) w.append(el("div",{class:"w-img"}, mini));
+  }
+  w.append(el("div",{class:"w-name",text:a.vencedores.map(a.rotulo).join(" · ")}));
+  w.append(el("div",{class:"w-votes",text:`${a.top} voto${a.top>1?"s":""}${a.vencedores.length>1?" cada — empate!":""}`}));
+  body.append(w);
+  const bars = el("div",{class:"bars"});
+  a.ranking.forEach(([k,n], i) => {
+    const d = (.7 + i*.12).toFixed(2)+"s";
+    const t = el("div",{class:"t"}, el("i",{style:`width:${n/a.top*100}%;animation-delay:${d}`}));
+    bars.append(el("div",{class:"bar",style:`animation-delay:${d}`}, el("span",{text:a.rotulo(k)}), t, el("span",{class:"n",text:String(n)})));
+  });
+  body.append(bars);
+  if (a.porques.length) {
+    const q = el("div",{class:"quotes"});
+    a.porques.forEach((p,i) => q.append(el("div",{class:"quote",style:`animation-delay:${(1+i*.1).toFixed(2)}s`}, p.txt, el("small",{text:"sobre "+p.quem}))));
+    body.append(q);
+  }
+}
+
+const fecharImagem = () => { $("#lightbox").classList.add("hidden"); $("#lbMedia").textContent = ""; };
+$("#lightbox").addEventListener("click", e => { if (!e.target.closest("video,iframe")) fecharImagem(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") fecharImagem(); });
+$("#revealAll").onclick = () => { document.querySelectorAll(".reveal-btn").forEach(b=>b.revelar(true)); fogos(); };
+$("#copyBtn").onclick = async () => {
+  const linhas = [`PRÊMIOS DA RESENHA 2026 — indicações: ${new Set(indicacoes.map(v=>v.eleitor)).size}/${AMIGOS.length}, votação: ${new Set(final.map(v=>v.eleitor)).size}/${AMIGOS.length}`, ""];
+  for (const s of SECOES) {
+    linhas.push(`## ${s.titulo}`);
+    for (const [id] of s.cats) {
+      const c = CATS.find(x=>x.id===id), a = apurar(c);
+      linhas.push(`### ${c.titulo}${c.desc?" — "+c.desc:""}`);
+      if (!a.ranking.length) linhas.push("(sem votos)");
+      else {
+        linhas.push(`Vencedor: ${a.vencedores.map(a.rotulo).join(" / ")} (${a.top})`);
+        linhas.push("Placar: "+a.ranking.map(([k,n])=>`${a.rotulo(k)} ${n}`).join(", "));
+      }
+      if (livre(c)) {
+        a.ops.forEach((f,i)=>{ if (f.imagem || f.video) linhas.push(`- ${f.video?"vídeo":"imagem"} de "${f.texto || "finalista "+(i+1)}": ${linkImagem(f.video || f.imagem)}`); });
+        if (a.textos.length) { linhas.push("Indicações:"); a.textos.forEach(t=>linhas.push("- "+[t.texto.replace(/\n/g," "), t.imagem ? "imagem: "+linkImagem(t.imagem) : "", t.video ? "vídeo: "+linkImagem(t.video) : ""].filter(Boolean).join(" | "))); }
+      }
+      a.porques.forEach(p=>linhas.push(`- sobre ${p.quem}: ${p.txt}`));
+      linhas.push("");
+    }
+  }
+  const txt = linhas.join("\n");
+  try { await navigator.clipboard.writeText(txt); toast("Resultados copiados! Cola pro Claude montar a apresentação."); }
+  catch { const ta = el("textarea",{class:"field",rows:"10"}); ta.value = txt; $("#results").prepend(ta); ta.select(); toast("Selecionei o texto, é só copiar."); }
+};
+
+/* ============ efeitos ============ */
+// Fundo: poeira de ouro caindo + fogos discretos ao longe.
+(function fundo(){
+  const cv = $("#stars"), cx = cv.getContext("2d");
+  let W, H, d, ouro = [], faiscas = [], proxFogo = 0, ultimo = 0;
+  const OUROS = ["#f6dd9c","#e9c46a","#fff3c4","#c99a3c"];
+  const FOGOS = ["#e9c46a","#ff6fa8","#9fd8ff","#fff3c4","#c6a6ff"];
+  const novoOuro = (topo) => ({
+    x: Math.random()*W, y: topo ? -10*d : Math.random()*H,
+    r: (Math.random()*1.8+.6)*d, vy: (Math.random()*.35+.15)*d, amp: Math.random()*.6+.2,
+    fase: Math.random()*6.28, giro: Math.random()*.02+.005, c: OUROS[Math.random()*OUROS.length|0],
+    brilho: Math.random()*6.28, folha: Math.random() < .35, ang: Math.random()*6.28,
+  });
+  const tamanho = () => {
+    d = devicePixelRatio || 1; W = cv.width = innerWidth*d; H = cv.height = innerHeight*d;
+    ouro = Array.from({length: Math.round(Math.min(110, innerWidth/7))}, () => novoOuro(false));
+  };
+  tamanho(); addEventListener("resize", tamanho);
+
+  const explodir = () => {
+    const x = W*(.1+Math.random()*.8), y = H*(.08+Math.random()*.4);
+    const cor = FOGOS[Math.random()*FOGOS.length|0], n = 46 + (Math.random()*20|0);
+    for (let i = 0; i < n; i++) {
+      const a = i/n*6.283, v = (Math.random()*1.6+2.6)*d;
+      faiscas.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, vida:90+Math.random()*30, max:120, c: Math.random()<.15 ? "#ffffff" : cor});
+    }
+  };
+
+  const desenhar = (t) => {
+    const dt = Math.min(3, (t - ultimo)/16.7 || 1); ultimo = t;
+    cx.clearRect(0,0,W,H);
+
+    // fogos ao fundo (bem suaves, atrás de tudo)
+    if (t > proxFogo) { explodir(); proxFogo = t + 1800 + Math.random()*2800; }
+    cx.globalCompositeOperation = "lighter";
+    for (let i = faiscas.length-1; i >= 0; i--) {
+      const p = faiscas[i];
+      p.vx *= .97; p.vy = p.vy*.97 + .03*d*dt; p.x += p.vx*dt; p.y += p.vy*dt; p.vida -= dt;
+      if (p.vida <= 0) { faiscas.splice(i,1); continue; }
+      const a = p.vida/p.max;
+      cx.globalAlpha = .7*a; cx.fillStyle = p.c;
+      cx.beginPath(); cx.arc(p.x, p.y, 1.9*d, 0, 6.28); cx.fill();
+      cx.globalAlpha = .2*a;
+      cx.beginPath(); cx.arc(p.x-p.vx*3, p.y-p.vy*3, 4.5*d, 0, 6.28); cx.fill();
+    }
+    cx.globalCompositeOperation = "source-over";
+
+    // poeira de ouro caindo e balançando
+    for (const g of ouro) {
+      g.fase += g.giro*dt; g.ang += g.giro*1.5*dt;
+      g.y += g.vy*dt; g.x += Math.sin(g.fase)*g.amp*.4*d*dt;
+      if (g.y > H + 10*d) Object.assign(g, novoOuro(true));
+      cx.globalAlpha = .35 + .5*(1+Math.sin(t/700 + g.brilho))/2;
+      cx.fillStyle = g.c;
+      if (g.folha) {   // lantejoula girando
+        cx.save(); cx.translate(g.x, g.y); cx.rotate(g.ang); cx.scale(1, Math.abs(Math.cos(g.ang*1.7)) + .15);
+        cx.fillRect(-g.r*1.6, -g.r*.8, g.r*3.2, g.r*1.6); cx.restore();
+      } else { cx.beginPath(); cx.arc(g.x, g.y, g.r, 0, 6.28); cx.fill(); }
+    }
+    cx.globalAlpha = 1;
+    if (!REDUZIR && !document.hidden) requestAnimationFrame(desenhar);
+  };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !REDUZIR) { ultimo = performance.now(); requestAnimationFrame(desenhar); } });
+  requestAnimationFrame(desenhar);
+})();
+// Confete e fogos compartilham um único loop de partículas.
+const particulas = []; let rodando = false;
+const CORES = ["#e9c46a","#f6dd9c","#ff6fa8","#ffffff","#b8862f","#9fd8ff"];
+function loopParticulas(){
+  const cv = $("#confetti"), cx = cv.getContext("2d"), d = devicePixelRatio;
+  if (cv.width !== innerWidth*d) { cv.width = innerWidth*d; cv.height = innerHeight*d; }
+  cx.clearRect(0,0,cv.width,cv.height);
+  for (let i = particulas.length-1; i >= 0; i--) {
+    const p = particulas[i];
+    p.vy += p.g*d; p.vx *= p.atrito; p.vy *= p.atrito; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.vida--;
+    if (p.vida <= 0 || p.y > cv.height+40) { particulas.splice(i,1); continue; }
+    cx.globalAlpha = Math.min(1, p.vida/40); cx.fillStyle = p.c;
+    if (p.tipo === "fogo") { cx.globalCompositeOperation = "lighter"; cx.beginPath(); cx.arc(p.x,p.y,p.s,0,6.28); cx.fill();
+      cx.globalAlpha *= .25; cx.beginPath(); cx.arc(p.x-p.vx*1.5,p.y-p.vy*1.5,p.s*2.2,0,6.28); cx.fill(); cx.globalCompositeOperation = "source-over"; }
+    else { cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); cx.restore(); }
+  }
+  cx.globalAlpha = 1;
+  if (particulas.length) requestAnimationFrame(loopParticulas); else rodando = false;
+}
+function soltar(novas){ if (REDUZIR) return; particulas.push(...novas); if (!rodando) { rodando = true; requestAnimationFrame(loopParticulas); } }
+function confetti(fx=.5, fy=.35){
+  const d = devicePixelRatio, x = innerWidth*d*fx, y = innerHeight*d*fy;
+  soltar(Array.from({length:120},()=>({tipo:"confete",x,y,vx:(Math.random()-.5)*16*d,vy:(Math.random()*-14-4)*d,g:.35,atrito:.99,
+    s:(Math.random()*6+4)*d,c:CORES[Math.random()*CORES.length|0],r:Math.random()*6,vr:(Math.random()-.5)*.3,vida:200})));
+}
+function fogos(qtd=6){
+  for (let k = 0; k < qtd; k++) setTimeout(() => {
+    const d = devicePixelRatio, x = innerWidth*d*(.15+Math.random()*.7), y = innerHeight*d*(.12+Math.random()*.35);
+    const cor = CORES[Math.random()*CORES.length|0], n = 70;
+    soltar(Array.from({length:n},(_,i)=>{ const ang = i/n*6.283, v = (Math.random()*2.5+3.5)*d;
+      return {tipo:"fogo",x,y,vx:Math.cos(ang)*v,vy:Math.sin(ang)*v,g:.06,atrito:.965,s:(Math.random()*1.6+2.2)*d,c:Math.random()<.2?"#ffffff":cor,r:0,vr:0,vida:70+Math.random()*30}; }));
+  }, k*380);
+}
+
+/* ============ início ============ */
+if (new URLSearchParams(location.search).has("apuracao")) {
+  show("#s-results");
+  if (DEMO) { $("#pwd").placeholder = "modo demonstração: qualquer coisa"; }
+} else {
+  const eu = store.get("premios2026:eu");
+  if (eu && AMIGOS.includes(eu)) eleitor = eu;
+  renderIntro();
+  // Descobre a fase antes de liberar o botão (a cédula muda de uma fase pra outra).
+  const start = $("#startBtn"); start.disabled = true; start.textContent = "Carregando…";
+  carregarEstado()
+    .catch(() => toast("Não consegui ver a fase atual. Confere a internet e recarrega a página."))
+    .finally(() => { aplicarFase(); start.disabled = !eleitor; });
+}
+</script>
+</body>
+</html>
