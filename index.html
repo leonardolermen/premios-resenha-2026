@@ -174,7 +174,7 @@
   .lightbox{position:fixed;inset:0;z-index:60;background:rgba(5,4,10,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;animation:fadeIn .25s both;cursor:zoom-out}
   #lbMedia{display:flex;justify-content:center;width:100%}
   #lbMedia img,#lbMedia video{max-width:100%;max-height:82vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:zoomIn .45s cubic-bezier(.2,.8,.2,1) both}
-  #lbMedia iframe{width:min(960px,100%);aspect-ratio:16/9;max-height:82vh;border:0;border-radius:12px;background:#000}
+  #lbMedia iframe{border:0;border-radius:12px;background:#000;max-width:100%}
   #lbMedia video{cursor:auto}
 
   /* vídeos */
@@ -508,9 +508,19 @@ const abrirImagem = (src, legenda) => abrirNaTela(el("img",{src,alt:legenda||""}
 const ehDrive = v => /^[\w-]{20,}$/.test(v||"");
 const ehDemo = v => /^demo:blob:/.test(v||"");
 const videoOk = v => ehDrive(v) || ehDemo(v);
+// Vídeos enviados nesta visita: tocam direto do arquivo do aparelho (o Drive ainda está processando).
+const videoLocal = new Map();      // id do Drive -> URL local
+const proporcao = new Map();       // id do Drive -> largura/altura (vem da miniatura)
 function abrirVideo(v, legenda){
-  if (ehDemo(v)) abrirNaTela(el("video",{src:v.slice(5),controls:"",autoplay:"",playsinline:""}), legenda);
-  else if (ehDrive(v)) abrirNaTela(el("iframe",{src:"https://drive.google.com/file/d/"+v+"/preview",allow:"autoplay; fullscreen",allowfullscreen:"",title:legenda||"Vídeo"}), legenda);
+  const local = ehDemo(v) ? v.slice(5) : videoLocal.get(v);
+  if (local) return abrirNaTela(el("video",{src:local,controls:"",autoplay:"",playsinline:""}), legenda);
+  if (!ehDrive(v)) return;
+  // Player do Drive no formato do vídeo; sem saber, assume em pé (vídeo de celular) se a tela estiver em pé.
+  const r = proporcao.get(v) || (innerHeight > innerWidth ? 9/16 : 16/9);
+  const w = Math.min(960, innerWidth - 40, innerHeight * .78 * r);
+  const fr = el("iframe",{src:"https://drive.google.com/file/d/"+v+"/preview",allow:"autoplay; fullscreen",allowfullscreen:"",title:legenda||"Vídeo"});
+  fr.style.width = w+"px"; fr.style.height = (w/r)+"px";
+  abrirNaTela(fr, legenda);
 }
 const temMidia = f => !!(f && (srcImagem(f.imagem) || videoOk(f.video)));
 function abrirMidia(f){ const src = srcImagem(f.imagem); if (src) abrirImagem(src, f.texto); else if (videoOk(f.video)) abrirVideo(f.video, f.texto); }
@@ -523,8 +533,13 @@ function miniatura(f, clicavel=true){
   if (!videoOk(f.video)) return null;
   const box = el("div",{class:"vthumb"});
   if (abrir) box.addEventListener("click", abrir);
-  if (ehDemo(f.video)) box.append(el("video",{src:f.video.slice(5)+"#t=0.5",muted:"",preload:"metadata",playsinline:""}));
-  else { const im = el("img",{src:"https://drive.google.com/thumbnail?id="+f.video+"&sz=w800",alt:"",loading:"lazy"}); im.onerror = () => im.remove(); box.append(im); }
+  const local = ehDemo(f.video) ? f.video.slice(5) : videoLocal.get(f.video);
+  if (local) box.append(el("video",{src:local+"#t=0.5",muted:"",preload:"metadata",playsinline:""}));
+  else {
+    const im = el("img",{src:"https://drive.google.com/thumbnail?id="+f.video+"&sz=w800",alt:"",loading:"lazy"});
+    im.onload = () => { if (im.naturalWidth && im.naturalHeight) proporcao.set(f.video, im.naturalWidth/im.naturalHeight); };
+    im.onerror = () => im.remove(); box.append(im);
+  }
   box.append(el("span",{class:"play","aria-hidden":"true",text:"▶"}));
   return box;
 }
@@ -649,7 +664,9 @@ function renderCat(c, n){
           if (ehVid) {
             if (f.size > MAX_VIDEO) throw new Error(`o vídeo passa de ${MAX_VIDEO/1048576} MB. Corta um pedaço ou cola o link.`);
             progresso(0);
-            const id = await enviarVideo(await copiaSegura(f), c.id, progresso);
+            const arq = await copiaSegura(f);
+            const id = await enviarVideo(arq, c.id, progresso);
+            if (ehDrive(id)) videoLocal.set(id, URL.createObjectURL(arq));
             delete r.imagem; r.video = id;
           } else { r.imagem = await comprimir(await copiaSegura(f), c.id === "figurinha" ? 512 : 1400); delete r.video; barra.classList.add("hidden"); }
           draw(); refresh();
