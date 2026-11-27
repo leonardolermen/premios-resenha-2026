@@ -112,7 +112,8 @@
   .msg.err{color:var(--err)} .msg.ok{color:var(--ok)}
 
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--card2);border:1px solid var(--line);
-    padding:12px 18px;border-radius:999px;z-index:50;transition:transform .3s;font-size:14px;max-width:90vw;text-align:center}
+    padding:12px 18px;border-radius:16px;z-index:50;transition:transform .3s;font-size:14px;line-height:1.4;
+    width:max-content;max-width:min(90vw,420px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
   .toast.show{transform:translateX(-50%) translateY(0)}
   #confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
 
@@ -414,7 +415,7 @@ function animarEntrada(root){
   });
 }
 const esperar = ms => new Promise(r => setTimeout(r, ms));
-function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),2600); }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),Math.max(2600, msg.length*65)); }
 function show(id){ for (const s of ["#s-intro","#s-ballot","#s-done","#s-results"]) $(s).classList.toggle("hidden", s!==id); window.scrollTo(0,0); }
 
 /* ============ estado ============ */
@@ -537,6 +538,17 @@ async function postarLendo(obj){
   const j = await (await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(obj)})).json();
   if (!j.ok) throw new Error(j.erro || "erro"); return j;
 }
+// Copia o arquivo pra memória logo depois de escolhido (até 150 MB). Assim o envio não depende
+// da permissão do celular continuar valendo, por exemplo se a pessoa trocar de app no meio.
+async function copiaSegura(f){
+  if (f.size > 150*1048576) return f;
+  return new File([await f.arrayBuffer()], f.name, {type:f.type});
+}
+function explicarErroArquivo(e){
+  if (e && (e.name === "NotReadableError" || e.name === "NotFoundError"))
+    return "o celular não deixou ler esse arquivo. Se ele tá só na nuvem (Google Fotos, Drive), baixa pro celular e tenta de novo.";
+  return (e && e.message) || "erro desconhecido";
+}
 async function enviarVideo(file, cat, prog){
   if (DEMO) { for (let p = 0; p <= 1; p += .25) { prog(p); await esperar(120); } return "demo:"+URL.createObjectURL(file); }
   const {uploadId} = await postarLendo({acao:"video_inicio", eleitor, cat, nome:file.name, mime:file.type||"video/mp4", tamanho:file.size});
@@ -628,20 +640,21 @@ function renderCat(c, n){
         area.append(input);
       };
       input.addEventListener("change", async () => {
-        const f = input.files && input.files[0]; input.value = ""; if (!f) return;
+        // Não limpar o campo antes de ler: no Android isso derruba a permissão de leitura do arquivo.
+        const f = input.files && input.files[0]; if (!f) return;
         const ehVid = f.type.startsWith("video/");
-        if (ehVid ? !aceitaVid : !aceitaImg) { toast(aceitaVid ? "Aqui é só vídeo." : "Aqui é só imagem."); return; }
+        if (ehVid ? !aceitaVid : !aceitaImg) { input.value = ""; toast(aceitaVid ? "Aqui é só vídeo." : "Aqui é só imagem."); return; }
         area.classList.add("loading"); uploadsAtivos++;
         try {
           if (ehVid) {
             if (f.size > MAX_VIDEO) throw new Error(`o vídeo passa de ${MAX_VIDEO/1048576} MB. Corta um pedaço ou cola o link.`);
             progresso(0);
-            const id = await enviarVideo(f, c.id, progresso);
+            const id = await enviarVideo(await copiaSegura(f), c.id, progresso);
             delete r.imagem; r.video = id;
-          } else { r.imagem = await comprimir(f, c.id === "figurinha" ? 512 : 1400); delete r.video; barra.classList.add("hidden"); }
+          } else { r.imagem = await comprimir(await copiaSegura(f), c.id === "figurinha" ? 512 : 1400); delete r.video; barra.classList.add("hidden"); }
           draw(); refresh();
-        } catch (e) { barra.classList.add("hidden"); toast("Não deu pra anexar: "+e.message); }
-        finally { area.classList.remove("loading"); uploadsAtivos--; }
+        } catch (e) { barra.classList.add("hidden"); toast("Não deu pra anexar: "+explicarErroArquivo(e)); }
+        finally { input.value = ""; area.classList.remove("loading"); uploadsAtivos--; }
       });
       draw(); card.append(area, barra);
     }
